@@ -407,3 +407,135 @@ Therefore, the ARM Assembly program works correctly.
 What happens if `A - B` becomes negative in unsigned arithmetic?
 
 Write your answer in 1–2 sentences.
+
+---
+
+### Student report
+
+### 6. Onyshchenko Olexander DK-41  
+
+### Github Name: onyshchenkooleksandrdk41
+
+### Variant 6
+
+| Task | Number |
+|---|---|
+| Decimal numbers | 78₁₀, 165₁₀ |
+| Binary numbers | 1001110₂, 10100101₂ |
+| Hexadecimal numbers | 4E₁₆, A5₁₆ |
+| Assembly values | A = 78, B = 23 |
+
+
+
+### 1. Manual conversions
+
+For each decimal number:
+
+78₁₀ = 64 + 8 + 4 + 2 = 01001110₂
+78₁₀ = 78 : 16 = 4E₁₆
+78₁₀ = 01001110₂ = 4E₁₆
+
+165₁₀ = 128 + 64 + 32 + 4 + 1 = 10100101₂
+165₁₀ = 165 : 16 = A5₁₆
+165₁₀ = 10100101₂ = A5₁₆
+
+
+### For each binary number:
+
+01001110₂ = 0×128 + 1×64 + 0×32 + 0×16 + 1×8 + 1×4 +1×2 + 0×1 = 78₁₀
+01001110₂ = 0100 1110 = 4E₁₆
+01001110₂ = 78₁₀ = 4E₁₆
+
+10100101₂ = 1×128 + 0×64 + 1×32 + 0×16 + 0×8 + 1×4 +0×2 + 1×1 = 165₁₀
+10100101₂ = 1010 0101 = A5₁₆
+10100101₂ = 165₁₀ = A5₁₆
+
+### For each hexadecimal number:
+
+4E₁₆ = 4×16 + E×16 = 78₁₀
+4E₁₆ = 0100 1110 = 01001110₂
+4E₁₆ = 78₁₀ = 01001110₂
+
+A5₁₆ = A×16 + 5×16 = 165₁₀
+A5₁₆ = 1010 0101 = 10100101₂
+A5₁₆ = 165₁₀ = 10100101₂
+
+## 2. Manual addition and subtraction in column form
+
+### **Assembly values:**
+
+A = 78
+B = 23
+
+### Decimal column form
+
+    78
++   23
+------
+   101
+
+---------
+
+   78
+-  23
+-----
+   55
+
+### Binary column form
+
+
+  01001110
++ 00010111
+----------
+  10000101
+
+-----------------
+
+  01001110
+- 00100101
+----------
+  00110111
+
+
+### Hexadecimal column form
+
+  4E
++ 17
+----
+  65
+  
+---------
+
+  4E
+- 17
+----
+  37
+
+| Register | Meaning | Expected value | Debugger value |
+|---|---|---:|---:|
+| R0 | A | 78 | 0x4e |
+| R1 | B | 23 | 0x17 |
+| R2 | A + B | 101 | 0x65 |
+| R3 | A - B | 55 | 0x37 |
+
+## 5. Short Conclusion
+
+```text
+The values in registers R0 (0x4e) and R1 (0x17) match the input numbers 78 and 23 from variant 6. 
+The calculated values in R2 (0x65) and R3 (0x37) perfectly matched manual addition and subtraction results (101 and 55). 
+Therefore, the ARM Assembly program works correctly.
+```
+### Screenshots
+
+![registers](screenshots/debug_registers.png)
+![manual calculate](screenshots/manual_calculate.png)
+
+
+## Optional question
+
+```text
+What happens if A - B becomes negative in unsigned arithmetic?
+
+In unsigned arithmetic, a negative result causes an underflow, making the value wrap around to a very large positive 32-bit number. 
+For exmaple 3-5 = -2 = 0xFFFFFFFE
+```

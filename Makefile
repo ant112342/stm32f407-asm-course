@@ -1,3 +1,4 @@
+override GDB := arm-none-eabi-gdb
 PROJECT ?= examples/mov_operations
 PROJECT := $(patsubst %/,%,$(PROJECT))
 

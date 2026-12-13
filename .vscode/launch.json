@@ -7,11 +7,11 @@
       "request": "launch",
 
       "servertype": "openocd",
-      "serverpath": "/opt/openocd/bin/openocd",
+      "serverpath": "D:/openocd/bin/openocd.exe",
 
-      "gdbPath": "gdb-multiarch",
-      "objdumpPath": "arm-none-eabi-objdump",
-      "nmPath": "arm-none-eabi-nm",
+      "gdbPath": "D:/Arm/GNU Toolchain mingw-w64-x86_64-arm-none-eabi/bin/arm-none-eabi-gdb.exe",
+      "objdumpPath": "D:/Arm/GNU Toolchain mingw-w64-x86_64-arm-none-eabi/bin/arm-none-eabi-objdump.exe",
+      "nmPath": "D:/Arm/GNU Toolchain mingw-w64-x86_64-arm-none-eabi/bin/arm-none-eabi-nm.exe",
 
       "executable": "${workspaceFolder}/build/current.elf",
 
@@ -27,8 +27,8 @@
       "preLaunchTask": "build",
       "runToEntryPoint": "main",
 
-      "device": "STM32F407VG",
-      "svdFile": "${workspaceFolder}/.vscode/STM32F407.svd",
+      "device": "STM32F411CE",
+      "svdFile": "${workspaceFolder}/.vscode/STM32F411.svd",
 
       "showDevDebugOutput": "raw"
     }
